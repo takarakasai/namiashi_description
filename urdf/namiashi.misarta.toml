@@ -1,0 +1,238 @@
+loop_closure = []
+mimic = []
+sensor = []
+
+[misarta]
+version = 1
+
+[[pose]]
+name = "extend_full"
+duration = 0.2
+kind = "QuinticSmooth"
+
+[pose.angles]
+FL_calf_joint = 0.0
+FL_hip_joint = 0.0
+FL_thigh_joint = 0.0
+FR_calf_joint = 0.0
+FR_hip_joint = 0.0
+FR_thigh_joint = 0.0
+RL_calf_joint = 0.0
+RL_hip_joint = 0.0
+RL_thigh_joint = 0.0
+RR_calf_joint = 0.0
+RR_hip_joint = 0.0
+RR_thigh_joint = 0.0
+arm_pitch_joint = 0.0
+
+[[pose]]
+name = "constrain"
+duration = 0.5
+kind = "QuinticSmooth"
+
+[pose.angles]
+FL_calf_joint = -1.9999999
+FL_hip_joint = 0.004999974
+FL_thigh_joint = 1.0000001
+FR_calf_joint = -1.9999999
+FR_hip_joint = 0.000000047683717
+FR_thigh_joint = 1.0000001
+RL_calf_joint = -1.9999999
+RL_hip_joint = 0.004999974
+RL_thigh_joint = 1.0000001
+RR_calf_joint = -1.9999999
+RR_hip_joint = 0.000000047683717
+RR_thigh_joint = 1.0000001
+arm_pitch_joint = 0.000000047683717
+
+[[pose]]
+name = "extend"
+duration = 1.0
+kind = "QuinticSmooth"
+
+[pose.angles]
+FL_calf_joint = -0.6000000000000001
+FL_hip_joint = 0.0050000000000000044
+FL_thigh_joint = 0.2999999999999998
+FR_calf_joint = -0.6000000000000001
+FR_hip_joint = 0.0
+FR_thigh_joint = 0.2999999999999998
+RL_calf_joint = -0.6000000000000001
+RL_hip_joint = 0.0050000000000000044
+RL_thigh_joint = 0.2999999999999998
+RR_calf_joint = -0.6000000000000001
+RR_hip_joint = 0.0
+RR_thigh_joint = 0.2999999999999998
+arm_pitch_joint = 0.0000000000000004440892098500626
+
+[[pose]]
+name = "constrain_2"
+duration = 0.1
+kind = "QuinticSmooth"
+
+[pose.angles]
+FL_calf_joint = -2.6
+FL_hip_joint = 0.0050000000000000044
+FL_thigh_joint = 1.2999999999999998
+FR_calf_joint = -2.6
+FR_hip_joint = 0.0
+FR_thigh_joint = 1.2999999999999998
+RL_calf_joint = -2.6
+RL_hip_joint = 0.0050000000000000044
+RL_thigh_joint = 1.2999999999999998
+RR_calf_joint = -2.5500000000000003
+RR_hip_joint = 0.0
+RR_thigh_joint = 1.2999999999999998
+arm_pitch_joint = 0.0000000000000004440892098500626
+
+[[actuator]]
+joint_name = "arm_pitch_joint"
+mode = "Position"
+kp = 5.0
+kv = 0.5
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "RL_hip_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "RL_thigh_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "RL_calf_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "FL_hip_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "FL_thigh_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "FL_calf_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "RR_hip_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "RR_thigh_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "RR_calf_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "FR_hip_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "FR_thigh_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[actuator]]
+joint_name = "FR_calf_joint"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+armature = 0.0014
+joint_damping = 0.1
+
+[[collision_pair]]
+link_a = "FL_hip"
+link_b = "RL_hip"
+enabled = false
+
+[[collision_pair]]
+link_a = "RL_hip"
+link_b = "RR_hip"
+enabled = false
+
+[[collision_pair]]
+link_a = "FR_hip"
+link_b = "RL_hip"
+enabled = false
+
+[[collision_pair]]
+link_a = "FL_hip"
+link_b = "RR_hip"
+enabled = false
+
+[[collision_pair]]
+link_a = "FL_hip"
+link_b = "FR_hip"
+enabled = false
+
+[[collision_pair]]
+link_a = "FR_hip"
+link_b = "RR_hip"
+enabled = false
+
+[[sequence]]
+name = "jump"
+
+[[sequence.steps]]
+pose_name = "constrain_2"
+duration = 0.5
+kind = "QuinticSmooth"
+
+[[sequence.steps]]
+pose_name = "extend"
+duration = 0.4
+kind = "QuinticSmooth"
+
+[[sequence.steps]]
+pose_name = "constrain_2"
+duration = 0.1
+kind = "QuinticSmooth"
