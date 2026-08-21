@@ -109,6 +109,46 @@ kind = "QuinticSmooth"
 [pose.angles]
 arm_pitch_joint = 0.0
 
+[[pose]]
+name = "start"
+duration = 0.5
+kind = "QuinticSmooth"
+
+[pose.angles]
+FL_calf_joint = -2.827433388230814
+FL_hip_joint = 0.0
+FL_thigh_joint = 0.7853981633974483
+FR_calf_joint = -2.827433388230814
+FR_hip_joint = 0.0
+FR_thigh_joint = 0.7853981633974483
+RL_calf_joint = -1.3089969389957472
+RL_hip_joint = 0.0
+RL_thigh_joint = 0.8726646259971648
+RR_calf_joint = -1.3089969389957472
+RR_hip_joint = 0.0
+RR_thigh_joint = 0.8726646259971648
+arm_pitch_joint = 0.0
+
+[[pose]]
+name = "standby"
+duration = 0.5
+kind = "QuinticSmooth"
+
+[pose.angles]
+FL_calf_joint = -1.5707963267948966
+FL_hip_joint = 0.0
+FL_thigh_joint = 0.7853981633974483
+FR_calf_joint = -1.5707963267948966
+FR_hip_joint = 0.0
+FR_thigh_joint = 0.7853981633974483
+RL_calf_joint = -1.5707963267948966
+RL_hip_joint = 0.0
+RL_thigh_joint = 0.7853981633974483
+RR_calf_joint = -1.5707963267948966
+RR_hip_joint = 0.0
+RR_thigh_joint = 0.7853981633974483
+arm_pitch_joint = 0.0
+
 [[actuator]]
 joint_name = "arm_pitch_joint"
 mode = "Position"
