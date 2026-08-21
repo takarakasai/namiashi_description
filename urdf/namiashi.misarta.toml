@@ -85,6 +85,30 @@ RR_hip_joint = 0.0
 RR_thigh_joint = 1.2999999999999998
 arm_pitch_joint = 0.0000000000000004440892098500626
 
+[[pose]]
+name = "arm_raise"
+duration = 0.4
+kind = "QuinticSmooth"
+
+[pose.angles]
+arm_pitch_joint = -1.2
+
+[[pose]]
+name = "arm_lower"
+duration = 0.4
+kind = "QuinticSmooth"
+
+[pose.angles]
+arm_pitch_joint = -0.3
+
+[[pose]]
+name = "arm_home"
+duration = 0.5
+kind = "QuinticSmooth"
+
+[pose.angles]
+arm_pitch_joint = 0.0
+
 [[actuator]]
 joint_name = "arm_pitch_joint"
 mode = "Position"
@@ -235,4 +259,27 @@ kind = "QuinticSmooth"
 [[sequence.steps]]
 pose_name = "constrain_2"
 duration = 0.1
+kind = "QuinticSmooth"
+
+[[sequence]]
+name = "greeting"
+
+[[sequence.steps]]
+pose_name = "arm_raise"
+duration = 0.5
+kind = "QuinticSmooth"
+
+[[sequence.steps]]
+pose_name = "arm_lower"
+duration = 0.35
+kind = "QuinticSmooth"
+
+[[sequence.steps]]
+pose_name = "arm_raise"
+duration = 0.35
+kind = "QuinticSmooth"
+
+[[sequence.steps]]
+pose_name = "arm_home"
+duration = 0.6
 kind = "QuinticSmooth"
