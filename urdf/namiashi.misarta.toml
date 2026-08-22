@@ -115,10 +115,10 @@ duration = 0.5
 kind = "QuinticSmooth"
 
 [pose.angles]
-FL_calf_joint = -2.827433388230814
+FL_calf_joint = -2.5224088271109224
 FL_hip_joint = 0.0
 FL_thigh_joint = 0.7853981633974483
-FR_calf_joint = -2.827433388230814
+FR_calf_joint = -2.5224088271109224
 FR_hip_joint = 0.0
 FR_thigh_joint = 0.7853981633974483
 RL_calf_joint = -1.3089969389957472
