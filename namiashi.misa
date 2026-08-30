@@ -1965,18 +1965,18 @@ duration = 0.4
 kind = "QuinticSmooth"
 
 [pose.angles]
-FL_calf_joint = -1.792617
-FL_hip_joint = -0.226826
-FL_thigh_joint = 0.723691
-FR_calf_joint = -1.508155
-FR_hip_joint = -0.209236
-FR_thigh_joint = 0.606383
-RL_calf_joint = -1.792617
-RL_hip_joint = -0.226826
-RL_thigh_joint = 0.723691
-RR_calf_joint = -1.508155
-RR_hip_joint = -0.209236
-RR_thigh_joint = 0.606383
+FL_calf_joint = -1.096429
+FL_hip_joint = -0.166108
+FL_thigh_joint = 0.515375
+FR_calf_joint = -0.740770
+FR_hip_joint = -0.157991
+FR_thigh_joint = 0.340320
+RL_calf_joint = -1.866640
+RL_hip_joint = -0.234727
+RL_thigh_joint = 0.830981
+RR_calf_joint = -1.581170
+RR_hip_joint = -0.214479
+RR_thigh_joint = 0.704039
 
 [[pose]]
 name = "wave_fr_up"
@@ -1984,18 +1984,18 @@ duration = 0.4
 kind = "QuinticSmooth"
 
 [pose.angles]
-FL_calf_joint = -1.792617
-FL_hip_joint = -0.226826
-FL_thigh_joint = 0.723691
-FR_calf_joint = -2.332637
-FR_hip_joint = -0.210077
-FR_thigh_joint = 0.709949
-RL_calf_joint = -1.792617
-RL_hip_joint = -0.226826
-RL_thigh_joint = 0.723691
-RR_calf_joint = -1.508155
-RR_hip_joint = -0.209236
-RR_thigh_joint = 0.606383
+FL_calf_joint = -1.096429
+FL_hip_joint = -0.166108
+FL_thigh_joint = 0.515375
+FR_calf_joint = -2.145515
+FR_hip_joint = -0.186923
+FR_thigh_joint = 0.458590
+RL_calf_joint = -1.866640
+RL_hip_joint = -0.234727
+RL_thigh_joint = 0.830981
+RR_calf_joint = -1.581170
+RR_hip_joint = -0.214479
+RR_thigh_joint = 0.704039
 
 [[pose]]
 name = "wave_fr_a"
@@ -2003,18 +2003,18 @@ duration = 0.4
 kind = "QuinticSmooth"
 
 [pose.angles]
-FL_calf_joint = -1.792617
-FL_hip_joint = -0.226826
-FL_thigh_joint = 0.723691
-FR_calf_joint = -2.017490
-FR_hip_joint = -0.565355
-FR_thigh_joint = 0.677278
-RL_calf_joint = -1.792617
-RL_hip_joint = -0.226826
-RL_thigh_joint = 0.723691
-RR_calf_joint = -1.508155
-RR_hip_joint = -0.209236
-RR_thigh_joint = 0.606383
+FL_calf_joint = -1.096429
+FL_hip_joint = -0.166108
+FL_thigh_joint = 0.515375
+FR_calf_joint = -1.860148
+FR_hip_joint = -0.521703
+FR_thigh_joint = 0.451487
+RL_calf_joint = -1.866640
+RL_hip_joint = -0.234727
+RL_thigh_joint = 0.830981
+RR_calf_joint = -1.581170
+RR_hip_joint = -0.214479
+RR_thigh_joint = 0.704039
 
 [[pose]]
 name = "wave_fr_b"
@@ -2022,18 +2022,18 @@ duration = 0.4
 kind = "QuinticSmooth"
 
 [pose.angles]
-FL_calf_joint = -1.792617
-FL_hip_joint = -0.226826
-FL_thigh_joint = 0.723691
-FR_calf_joint = -2.464240
-FR_hip_joint = 0.046764
-FR_thigh_joint = 0.682924
-RL_calf_joint = -1.792617
-RL_hip_joint = -0.226826
-RL_thigh_joint = 0.723691
-RR_calf_joint = -1.508155
-RR_hip_joint = -0.209236
-RR_thigh_joint = 0.606383
+FL_calf_joint = -1.096429
+FL_hip_joint = -0.166108
+FL_thigh_joint = 0.515375
+FR_calf_joint = -2.255676
+FR_hip_joint = 0.040537
+FR_thigh_joint = 0.430369
+RL_calf_joint = -1.866640
+RL_hip_joint = -0.234727
+RL_thigh_joint = 0.830981
+RR_calf_joint = -1.581170
+RR_hip_joint = -0.214479
+RR_thigh_joint = 0.704039
 
 [[pose]]
 name = "wave_fl_ready"
@@ -2041,18 +2041,18 @@ duration = 0.4
 kind = "QuinticSmooth"
 
 [pose.angles]
-FL_calf_joint = -1.508155
-FL_hip_joint = 0.209236
-FL_thigh_joint = 0.606383
-FR_calf_joint = -1.792617
-FR_hip_joint = 0.226826
-FR_thigh_joint = 0.723691
-RL_calf_joint = -1.508155
-RL_hip_joint = 0.209236
-RL_thigh_joint = 0.606383
-RR_calf_joint = -1.792617
-RR_hip_joint = 0.226826
-RR_thigh_joint = 0.723691
+FL_calf_joint = -0.740770
+FL_hip_joint = 0.157991
+FL_thigh_joint = 0.340320
+FR_calf_joint = -1.096429
+FR_hip_joint = 0.166108
+FR_thigh_joint = 0.515375
+RL_calf_joint = -1.581170
+RL_hip_joint = 0.214479
+RL_thigh_joint = 0.704039
+RR_calf_joint = -1.866640
+RR_hip_joint = 0.234727
+RR_thigh_joint = 0.830981
 
 [[pose]]
 name = "wave_fl_up"
@@ -2060,18 +2060,18 @@ duration = 0.4
 kind = "QuinticSmooth"
 
 [pose.angles]
-FL_calf_joint = -2.332637
-FL_hip_joint = 0.210077
-FL_thigh_joint = 0.709949
-FR_calf_joint = -1.792617
-FR_hip_joint = 0.226826
-FR_thigh_joint = 0.723691
-RL_calf_joint = -1.508155
-RL_hip_joint = 0.209236
-RL_thigh_joint = 0.606383
-RR_calf_joint = -1.792617
-RR_hip_joint = 0.226826
-RR_thigh_joint = 0.723691
+FL_calf_joint = -2.145515
+FL_hip_joint = 0.186923
+FL_thigh_joint = 0.458590
+FR_calf_joint = -1.096429
+FR_hip_joint = 0.166108
+FR_thigh_joint = 0.515375
+RL_calf_joint = -1.581170
+RL_hip_joint = 0.214479
+RL_thigh_joint = 0.704039
+RR_calf_joint = -1.866640
+RR_hip_joint = 0.234727
+RR_thigh_joint = 0.830981
 
 [[pose]]
 name = "wave_fl_a"
@@ -2079,18 +2079,18 @@ duration = 0.4
 kind = "QuinticSmooth"
 
 [pose.angles]
-FL_calf_joint = -2.017490
-FL_hip_joint = 0.565355
-FL_thigh_joint = 0.677278
-FR_calf_joint = -1.792617
-FR_hip_joint = 0.226826
-FR_thigh_joint = 0.723691
-RL_calf_joint = -1.508155
-RL_hip_joint = 0.209236
-RL_thigh_joint = 0.606383
-RR_calf_joint = -1.792617
-RR_hip_joint = 0.226826
-RR_thigh_joint = 0.723691
+FL_calf_joint = -1.860148
+FL_hip_joint = 0.521703
+FL_thigh_joint = 0.451487
+FR_calf_joint = -1.096429
+FR_hip_joint = 0.166108
+FR_thigh_joint = 0.515375
+RL_calf_joint = -1.581170
+RL_hip_joint = 0.214479
+RL_thigh_joint = 0.704039
+RR_calf_joint = -1.866640
+RR_hip_joint = 0.234727
+RR_thigh_joint = 0.830981
 
 [[pose]]
 name = "wave_fl_b"
@@ -2098,18 +2098,18 @@ duration = 0.4
 kind = "QuinticSmooth"
 
 [pose.angles]
-FL_calf_joint = -2.464240
-FL_hip_joint = -0.046764
-FL_thigh_joint = 0.682924
-FR_calf_joint = -1.792617
-FR_hip_joint = 0.226826
-FR_thigh_joint = 0.723691
-RL_calf_joint = -1.508155
-RL_hip_joint = 0.209236
-RL_thigh_joint = 0.606383
-RR_calf_joint = -1.792617
-RR_hip_joint = 0.226826
-RR_thigh_joint = 0.723691
+FL_calf_joint = -2.255676
+FL_hip_joint = -0.040537
+FL_thigh_joint = 0.430369
+FR_calf_joint = -1.096429
+FR_hip_joint = 0.166108
+FR_thigh_joint = 0.515375
+RL_calf_joint = -1.581170
+RL_hip_joint = 0.214479
+RL_thigh_joint = 0.704039
+RR_calf_joint = -1.866640
+RR_hip_joint = 0.234727
+RR_thigh_joint = 0.830981
 
 [[sequence]]
 name = "wave_fr"
