@@ -5,5 +5,5 @@ find_package(catkin REQUIRED)
 
 catkin_package()
 
-install(DIRECTORY launch meshes urdf
+install(DIRECTORY launch meshes urdf mjcf
   DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})

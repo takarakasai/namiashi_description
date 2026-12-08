@@ -1,0 +1,612 @@
+schema = "misarta/1"
+# namiashi with LW1 legs, build of 2026-12-08: thigh k1 rev2 (ASA) + calf c12.1 s4, knee 18T/33T gear (v13bt05g, pinion v15i+v15p) + parallel link,
+# hip connectors PA-GF infill 10 % top 4. Generated 2026-11-22, legs updated 2026-12-08 (update_model.py).
+# Mass/inertia: SolidWorks v7 assembly (trunk, motors), LW1/c12.1/CNC STEP geometry scaled to slicer masses. See README.md / mass_budget.txt.
+
+[robot]
+name = "namiashi_lw1"
+root = "trunk"
+
+[[material]]
+name = "gold"
+color = [0.8117647, 0.6784314, 0.3019608, 1.0]
+
+[[material]]
+name = "white_black"
+color = [0.4941176, 0.4941176, 0.4941176, 1.0]
+
+[[material]]
+name = "white_blue"
+color = [0.4627451, 0.8, 0.9921569, 1.0]
+
+[[material]]
+name = "white_gray"
+color = [0.8235294, 0.8235294, 0.8235294, 1.0]
+
+[[material]]
+name = "orange"
+color = [1.0, 0.4235294, 0.0392157, 1.0]
+
+[[link]]
+name = "trunk"
+inertial = { mass = 0.0 }
+
+[[link]]
+name = "trunk_inertia"
+description = "trunk mass: SolidWorks v7 visible parts + 4 hip-roll stators + battery/cable remainder to the measured body 0.754 kg incl. arm"
+inertial = { mass = 1.23795, ixx = 0.001953055, iyy = 0.007426829, izz = 0.007609272, ixy = 0.000032667, ixz = -0.000330044, iyz = -0.000015628, origin = { xyz = [0.004559493, 0.000783665, 0.019786329] } }
+[[link.visual]]
+material = "white_gray"
+geom = { mesh = { file = "meshes/trunk.stl" } }
+
+[[link.collision]]
+origin = { xyz = [0.0, 0.0, 0.0156436], rpy = [0.0, 0.0, 0.0] }
+geom = { box = { size = [0.1987451, 0.1259047, 0.0928706] } }
+
+[[link]]
+name = "arm"
+inertial = { mass = 0.04805, ixx = 0.00002, iyy = 0.00034, izz = 0.00034, ixy = -0.00001, ixz = 0.00001, iyz = 0.0, origin = { xyz = [0.08315, -0.02336, 0.00765] } }
+[[link.visual]]
+material = "white_black"
+origin = { xyz = [0.0, 0.025, 0.0] }
+geom = { mesh = { file = "meshes/arm.stl" } }
+[[link.collision]]
+origin = { xyz = [0.08, -0.0014, 0.038] }
+geom = { box = { size = [0.062, 0.016, 0.024] } }
+[[link.collision]]
+origin = { xyz = [0.125, -0.0014, 0.019], rpy = [0.0, 0.752, 0.0] }
+geom = { box = { size = [0.0585, 0.016, 0.024] } }
+[[link.collision]]
+origin = { xyz = [0.2, -0.0014, 0.002] }
+geom = { box = { size = [0.1, 0.016, 0.02] } }
+[[link.collision]]
+origin = { xyz = [0.265, -0.0014, 0.016], rpy = [1.57075, 0.0, 0.0] }
+geom = { cylinder = { radius = 0.024, length = 0.016 } }
+
+[[link]]
+name = "RL_hip"
+inertial = { mass = 0.18101625, ixx = 0.00004443, iyy = 0.000110074, izz = 0.000094107, ixy = -0.000004103, ixz = 0.0, iyz = 0.0, origin = { xyz = [0.008031794, -0.001986091, 0.0] } }
+[[link.visual]]
+material = "gold"
+origin = { rpy = [3.141590118, 0.0, -3.131595135] }
+geom = { mesh = { file = "meshes/hip.stl" } }
+[[link.collision]]
+origin = { rpy = [1.57075, 0.0, 0.0] }
+geom = { cylinder = { radius = 0.034, length = 0.04 } }
+
+[[link]]
+name = "RL_thigh"
+inertial = { mass = 0.288968283, ixx = 0.000750028, iyy = 0.000671143, izz = 0.000167803, ixy = 0.00000411, ixz = -0.000019732, iyz = 0.000145083, origin = { xyz = [-0.000567365, -0.025069673, -0.020594086] } }
+[[link.visual]]
+material = "white_blue"
+geom = { mesh = { file = "meshes/thigh_lw1k_L.stl" } }
+[[link.visual]]
+material = "gold"
+geom = { mesh = { file = "meshes/knee_motor_L.stl" } }
+[[link.collision]]
+origin = { xyz = [0.0, 0.0, -0.076] }
+geom = { box = { size = [0.06, 0.035, 0.2] } }
+
+[[link]]
+name = "RL_calf"
+inertial = { mass = 0.032151246, ixx = 0.000093899, iyy = 0.000094462, izz = 0.000002086, ixy = -0.000000052, ixz = -0.000001432, iyz = -0.000001382, origin = { xyz = [0.000719231, 0.000035362, -0.04217537] } }
+[[link.visual]]
+material = "white_blue"
+geom = { mesh = { file = "meshes/calf_c12_1_L.stl" } }
+[[link.collision]]
+origin = { xyz = [0.0, 0.0, -0.076] }
+geom = { box = { size = [0.02, 0.016, 0.144] } }
+
+[[link]]
+name = "RL_foot"
+inertial = { mass = 0.0052769, ixx = 0.000000432, iyy = 0.000000519, izz = 0.000000529, ixy = 0.0, ixz = 0.0, iyz = 0.0, origin = { xyz = [0.0, 0.0, -0.005626] } }
+[[link.visual]]
+material = "white_black"
+geom = { sphere = { radius = 0.016 } }
+[[link.collision]]
+geom = { sphere = { radius = 0.016 } }
+
+[[link]]
+name = "FL_hip"
+inertial = { mass = 0.18101625, ixx = 0.00004443, iyy = 0.000110074, izz = 0.000094107, ixy = 0.000004103, ixz = 0.0, iyz = 0.0, origin = { xyz = [-0.008031794, -0.001986091, 0.0] } }
+[[link.visual]]
+material = "gold"
+origin = { rpy = [0.0, 0.0, 0.0] }
+geom = { mesh = { file = "meshes/hip.stl" } }
+[[link.collision]]
+origin = { rpy = [1.57075, 0.0, 0.0] }
+geom = { cylinder = { radius = 0.034, length = 0.04 } }
+
+[[link]]
+name = "FL_thigh"
+inertial = { mass = 0.288968283, ixx = 0.000750028, iyy = 0.000671143, izz = 0.000167803, ixy = 0.00000411, ixz = -0.000019732, iyz = 0.000145083, origin = { xyz = [-0.000567365, -0.025069673, -0.020594086] } }
+[[link.visual]]
+material = "white_blue"
+geom = { mesh = { file = "meshes/thigh_lw1k_L.stl" } }
+[[link.visual]]
+material = "gold"
+geom = { mesh = { file = "meshes/knee_motor_L.stl" } }
+[[link.collision]]
+origin = { xyz = [0.0, 0.0, -0.076] }
+geom = { box = { size = [0.06, 0.035, 0.2] } }
+
+[[link]]
+name = "FL_calf"
+inertial = { mass = 0.032151246, ixx = 0.000093899, iyy = 0.000094462, izz = 0.000002086, ixy = -0.000000052, ixz = -0.000001432, iyz = -0.000001382, origin = { xyz = [0.000719231, 0.000035362, -0.04217537] } }
+[[link.visual]]
+material = "white_blue"
+geom = { mesh = { file = "meshes/calf_c12_1_L.stl" } }
+[[link.collision]]
+origin = { xyz = [0.0, 0.0, -0.076] }
+geom = { box = { size = [0.02, 0.016, 0.144] } }
+
+[[link]]
+name = "FL_foot"
+inertial = { mass = 0.0052769, ixx = 0.000000432, iyy = 0.000000519, izz = 0.000000529, ixy = 0.0, ixz = 0.0, iyz = 0.0, origin = { xyz = [0.0, 0.0, -0.005626] } }
+[[link.visual]]
+material = "white_black"
+geom = { sphere = { radius = 0.016 } }
+[[link.collision]]
+geom = { sphere = { radius = 0.016 } }
+
+[[link]]
+name = "RR_hip"
+inertial = { mass = 0.18101625, ixx = 0.00004443, iyy = 0.000110074, izz = 0.000094107, ixy = 0.000004103, ixz = 0.0, iyz = 0.0, origin = { xyz = [0.008031794, 0.001986091, 0.0] } }
+[[link.visual]]
+material = "gold"
+origin = { rpy = [0.0, 0.0, 3.141590118] }
+geom = { mesh = { file = "meshes/hip.stl" } }
+[[link.collision]]
+origin = { rpy = [1.57075, 0.0, 0.0] }
+geom = { cylinder = { radius = 0.034, length = 0.04 } }
+
+[[link]]
+name = "RR_thigh"
+inertial = { mass = 0.288968283, ixx = 0.000750028, iyy = 0.000671143, izz = 0.000167803, ixy = -0.00000411, ixz = -0.000019732, iyz = -0.000145083, origin = { xyz = [-0.000567365, 0.025069673, -0.020594086] } }
+[[link.visual]]
+material = "white_blue"
+geom = { mesh = { file = "meshes/thigh_lw1k_R.stl" } }
+[[link.visual]]
+material = "gold"
+geom = { mesh = { file = "meshes/knee_motor_R.stl" } }
+[[link.collision]]
+origin = { xyz = [0.0, 0.0, -0.076] }
+geom = { box = { size = [0.06, 0.035, 0.2] } }
+
+[[link]]
+name = "RR_calf"
+inertial = { mass = 0.032151246, ixx = 0.000093899, iyy = 0.000094462, izz = 0.000002086, ixy = 0.000000052, ixz = -0.000001432, iyz = 0.000001382, origin = { xyz = [0.000719231, -0.000035362, -0.04217537] } }
+[[link.visual]]
+material = "white_blue"
+geom = { mesh = { file = "meshes/calf_c12_1_R.stl" } }
+[[link.collision]]
+origin = { xyz = [0.0, 0.0, -0.076] }
+geom = { box = { size = [0.02, 0.016, 0.144] } }
+
+[[link]]
+name = "RR_foot"
+inertial = { mass = 0.0052769, ixx = 0.000000432, iyy = 0.000000519, izz = 0.000000529, ixy = 0.0, ixz = 0.0, iyz = 0.0, origin = { xyz = [0.0, 0.0, -0.005626] } }
+[[link.visual]]
+material = "white_black"
+geom = { sphere = { radius = 0.016 } }
+[[link.collision]]
+geom = { sphere = { radius = 0.016 } }
+
+[[link]]
+name = "FR_hip"
+inertial = { mass = 0.18101625, ixx = 0.00004443, iyy = 0.000110074, izz = 0.000094107, ixy = -0.000004103, ixz = 0.0, iyz = 0.0, origin = { xyz = [-0.008031794, 0.001986091, 0.0] } }
+[[link.visual]]
+material = "gold"
+origin = { rpy = [3.141590118, 0.0, 0.0] }
+geom = { mesh = { file = "meshes/hip.stl" } }
+[[link.collision]]
+origin = { rpy = [1.57075, 0.0, 0.0] }
+geom = { cylinder = { radius = 0.034, length = 0.04 } }
+
+[[link]]
+name = "FR_thigh"
+inertial = { mass = 0.288968283, ixx = 0.000750028, iyy = 0.000671143, izz = 0.000167803, ixy = -0.00000411, ixz = -0.000019732, iyz = -0.000145083, origin = { xyz = [-0.000567365, 0.025069673, -0.020594086] } }
+[[link.visual]]
+material = "white_blue"
+geom = { mesh = { file = "meshes/thigh_lw1k_R.stl" } }
+[[link.visual]]
+material = "gold"
+geom = { mesh = { file = "meshes/knee_motor_R.stl" } }
+[[link.collision]]
+origin = { xyz = [0.0, 0.0, -0.076] }
+geom = { box = { size = [0.06, 0.035, 0.2] } }
+
+[[link]]
+name = "FR_calf"
+inertial = { mass = 0.032151246, ixx = 0.000093899, iyy = 0.000094462, izz = 0.000002086, ixy = 0.000000052, ixz = -0.000001432, iyz = 0.000001382, origin = { xyz = [0.000719231, -0.000035362, -0.04217537] } }
+[[link.visual]]
+material = "white_blue"
+geom = { mesh = { file = "meshes/calf_c12_1_R.stl" } }
+[[link.collision]]
+origin = { xyz = [0.0, 0.0, -0.076] }
+geom = { box = { size = [0.02, 0.016, 0.144] } }
+
+[[link]]
+name = "FR_foot"
+inertial = { mass = 0.0052769, ixx = 0.000000432, iyy = 0.000000519, izz = 0.000000529, ixy = 0.0, ixz = 0.0, iyz = 0.0, origin = { xyz = [0.0, 0.0, -0.005626] } }
+[[link.visual]]
+material = "white_black"
+geom = { sphere = { radius = 0.016 } }
+[[link.collision]]
+geom = { sphere = { radius = 0.016 } }
+
+[[joint]]
+name = "trunk_to_trunk_inertia"
+type = "fixed"
+parent = "trunk"
+child = "trunk_inertia"
+axis = [1.0, 0.0, 0.0]
+
+[[joint]]
+name = "arm_pitch_joint"
+type = "revolute"
+parent = "trunk"
+child = "arm"
+axis = [0.0, 1.0, 0.0]
+origin = { xyz = [0.097, 0.0, 0.066] }
+limit = { lower = -2.3, upper = 0.85, effort = 6.865, velocity = 8.727 }
+dynamics = { armature = 0.0014, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "RL_hip_joint"
+type = "revolute"
+parent = "trunk"
+child = "RL_hip"
+axis = [1.0, 0.0, 0.0]
+origin = { xyz = [-0.148, 0.034, 0.0] }
+limit = { lower = -0.785, upper = 1.05, effort = 1.5, velocity = 33.5 }
+dynamics = { armature = 0.0014, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "RL_thigh_joint"
+type = "revolute"
+parent = "RL_hip"
+child = "RL_thigh"
+axis = [0.0, 1.0, 0.0]
+origin = { xyz = [0.0, 0.07513, 0.0] }
+limit = { lower = -2.62, upper = 2.62, effort = 1.5, velocity = 33.5 }
+dynamics = { armature = 0.0014, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "RL_calf_joint"
+type = "revolute"
+parent = "RL_thigh"
+child = "RL_calf"
+axis = [0.0, 1.0, 0.0]
+origin = { xyz = [0.0, 0.0, -0.15226] }
+limit = { lower = -2.705260341, upper = -0.715584993, effort = 2.75, velocity = 18.272727273 }
+dynamics = { armature = 0.004705556, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "RL_foot_fixed"
+type = "fixed"
+parent = "RL_calf"
+child = "RL_foot"
+axis = [1.0, 0.0, 0.0]
+origin = { xyz = [0.0, 0.0, -0.1528] }
+
+[[joint]]
+name = "FL_hip_joint"
+type = "revolute"
+parent = "trunk"
+child = "FL_hip"
+axis = [1.0, 0.0, 0.0]
+origin = { xyz = [0.148, 0.034, 0.0] }
+limit = { lower = -0.785, upper = 1.05, effort = 1.5, velocity = 33.5 }
+dynamics = { armature = 0.0014, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "FL_thigh_joint"
+type = "revolute"
+parent = "FL_hip"
+child = "FL_thigh"
+axis = [0.0, 1.0, 0.0]
+origin = { xyz = [0.0, 0.07513, 0.0] }
+limit = { lower = -2.62, upper = 2.62, effort = 1.5, velocity = 33.5 }
+dynamics = { armature = 0.0014, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "FL_calf_joint"
+type = "revolute"
+parent = "FL_thigh"
+child = "FL_calf"
+axis = [0.0, 1.0, 0.0]
+origin = { xyz = [0.0, 0.0, -0.15226] }
+limit = { lower = -2.705260341, upper = -0.715584993, effort = 2.75, velocity = 18.272727273 }
+dynamics = { armature = 0.004705556, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "FL_foot_fixed"
+type = "fixed"
+parent = "FL_calf"
+child = "FL_foot"
+axis = [1.0, 0.0, 0.0]
+origin = { xyz = [0.0, 0.0, -0.1528] }
+
+[[joint]]
+name = "RR_hip_joint"
+type = "revolute"
+parent = "trunk"
+child = "RR_hip"
+axis = [1.0, 0.0, 0.0]
+origin = { xyz = [-0.148, -0.034, 0.0] }
+limit = { lower = -1.05, upper = 0.785, effort = 1.5, velocity = 33.5 }
+dynamics = { armature = 0.0014, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "RR_thigh_joint"
+type = "revolute"
+parent = "RR_hip"
+child = "RR_thigh"
+axis = [0.0, 1.0, 0.0]
+origin = { xyz = [0.0, -0.07513, 0.0] }
+limit = { lower = -2.62, upper = 2.62, effort = 1.5, velocity = 33.5 }
+dynamics = { armature = 0.0014, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "RR_calf_joint"
+type = "revolute"
+parent = "RR_thigh"
+child = "RR_calf"
+axis = [0.0, 1.0, 0.0]
+origin = { xyz = [0.0, 0.0, -0.15226] }
+limit = { lower = -2.705260341, upper = -0.715584993, effort = 2.75, velocity = 18.272727273 }
+dynamics = { armature = 0.004705556, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "RR_foot_fixed"
+type = "fixed"
+parent = "RR_calf"
+child = "RR_foot"
+axis = [1.0, 0.0, 0.0]
+origin = { xyz = [0.0, 0.0, -0.1528] }
+
+[[joint]]
+name = "FR_hip_joint"
+type = "revolute"
+parent = "trunk"
+child = "FR_hip"
+axis = [1.0, 0.0, 0.0]
+origin = { xyz = [0.148, -0.034, 0.0] }
+limit = { lower = -1.05, upper = 0.785, effort = 1.5, velocity = 33.5 }
+dynamics = { armature = 0.0014, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "FR_thigh_joint"
+type = "revolute"
+parent = "FR_hip"
+child = "FR_thigh"
+axis = [0.0, 1.0, 0.0]
+origin = { xyz = [0.0, -0.07513, 0.0] }
+limit = { lower = -2.62, upper = 2.62, effort = 1.5, velocity = 33.5 }
+dynamics = { armature = 0.0014, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "FR_calf_joint"
+type = "revolute"
+parent = "FR_thigh"
+child = "FR_calf"
+axis = [0.0, 1.0, 0.0]
+origin = { xyz = [0.0, 0.0, -0.15226] }
+limit = { lower = -2.705260341, upper = -0.715584993, effort = 2.75, velocity = 18.272727273 }
+dynamics = { armature = 0.004705556, damping = 0.1, friction = 0.0 }
+
+[[joint]]
+name = "FR_foot_fixed"
+type = "fixed"
+parent = "FR_calf"
+child = "FR_foot"
+axis = [1.0, 0.0, 0.0]
+origin = { xyz = [0.0, 0.0, -0.1528] }
+
+[[collision_pair]]
+link_a = "FL_hip"
+link_b = "RL_hip"
+enabled = false
+
+[[collision_pair]]
+link_a = "RL_hip"
+link_b = "RR_hip"
+enabled = false
+
+[[collision_pair]]
+link_a = "FR_hip"
+link_b = "RL_hip"
+enabled = false
+
+[[collision_pair]]
+link_a = "FL_hip"
+link_b = "RR_hip"
+enabled = false
+
+[[collision_pair]]
+link_a = "FL_hip"
+link_b = "FR_hip"
+enabled = false
+
+[[collision_pair]]
+link_a = "FR_hip"
+link_b = "RR_hip"
+enabled = false
+
+# Actuators are in joint space (gear = 1.0), same as the existing namiashi.misa.
+# Knee: MG4005-i10 (on the thigh) -> 18T pinion -> 33T gear -> parallel link -> calf. Calf angle = -(18/33) x knee-motor angle
+# relative to the thigh (direction reversal to be confirmed on hardware). The 33/18 reduction is folded into the calf joint:
+# effort x 33/18, velocity / (33/18), armature x (33/18)^2 (same convention as articara tests/fixtures/namiashi/rescale_mass.py).
+# The parallel link has no extra ratio (crank 20 mm both sides, rod 120.385 = 152.26 - 31.875), so knee motor angle and calf angle are linear.
+[[actuator]]
+name = "arm_pitch_joint_motor"
+mode = "Position"
+kp = 5.0
+kv = 0.5
+joints = [{ name = "arm_pitch_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "RL_hip_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "RL_hip_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "RL_thigh_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "RL_thigh_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "RL_calf_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "RL_calf_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "FL_hip_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "FL_hip_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "FL_thigh_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "FL_thigh_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "FL_calf_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "FL_calf_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "RR_hip_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "RR_hip_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "RR_thigh_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "RR_thigh_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "RR_calf_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "RR_calf_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "FR_hip_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "FR_hip_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "FR_thigh_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "FR_thigh_joint", gear = 1.0 }]
+
+[[actuator]]
+name = "FR_calf_joint_motor"
+mode = "Position"
+kp = 100.0
+kv = 1.2
+joints = [{ name = "FR_calf_joint", gear = 1.0 }]
+
+[[sensor]]
+name = "trunk_imu"
+link = "trunk"
+update_rate = 200.0
+kind = { imu = { gyro_noise = 0.0, accel_noise = 0.0 } }
+
+[[pose]]
+name = "stand"
+duration = 0.5
+kind = "QuinticSmooth"
+[pose.angles]
+FL_calf_joint = -1.6
+FL_hip_joint = 0.0
+FL_thigh_joint = 0.8
+FR_calf_joint = -1.6
+FR_hip_joint = 0.0
+FR_thigh_joint = 0.8
+RL_calf_joint = -1.6
+RL_hip_joint = 0.0
+RL_thigh_joint = 0.8
+RR_calf_joint = -1.6
+RR_hip_joint = 0.0
+RR_thigh_joint = 0.8
+arm_pitch_joint = 0.0
+
+[[pose]]
+name = "fold"
+duration = 0.5
+kind = "QuinticSmooth"
+[pose.angles]
+FL_calf_joint = -2.6
+FL_hip_joint = 0.0
+FL_thigh_joint = 1.3
+FR_calf_joint = -2.6
+FR_hip_joint = 0.0
+FR_thigh_joint = 1.3
+RL_calf_joint = -2.6
+RL_hip_joint = 0.0
+RL_thigh_joint = 1.3
+RR_calf_joint = -2.6
+RR_hip_joint = 0.0
+RR_thigh_joint = 1.3
+arm_pitch_joint = 0.0
+
+[[pose]]
+name = "extend"
+duration = 0.4
+kind = "QuinticSmooth"
+[pose.angles]
+FL_calf_joint = -0.8
+FL_hip_joint = 0.0
+FL_thigh_joint = 0.4
+FR_calf_joint = -0.8
+FR_hip_joint = 0.0
+FR_thigh_joint = 0.4
+RL_calf_joint = -0.8
+RL_hip_joint = 0.0
+RL_thigh_joint = 0.4
+RR_calf_joint = -0.8
+RR_hip_joint = 0.0
+RR_thigh_joint = 0.4
+arm_pitch_joint = 0.0
+
+[home]
+base_position = [0.0, 0.0, 0.0]
+base_orientation = [0.0, 0.0, 0.0, 1.0]
+[home.joint_positions]
+FL_calf_joint = -1.6
+FL_hip_joint = 0.0
+FL_thigh_joint = 0.8
+FR_calf_joint = -1.6
+FR_hip_joint = 0.0
+FR_thigh_joint = 0.8
+RL_calf_joint = -1.6
+RL_hip_joint = 0.0
+RL_thigh_joint = 0.8
+RR_calf_joint = -1.6
+RR_hip_joint = 0.0
+RR_thigh_joint = 0.8
+arm_pitch_joint = 0.0

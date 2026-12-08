@@ -1,0 +1,28 @@
+namiashi_lw1 mass budget, legs updated 2026-12-08 (build: thigh k1 rev2 ASA, calf c12.1 s4, hip conn inf10_top4, gear v13bt05g, pinion v15i+v15p)
+Trunk / arm / foot / motors / cables unchanged from 2026-11-22 (see mass_budget_20261122.txt).
+robot total = 3.3157 kg (11/22 model 3.3380 kg, -22.3 g); per leg incl. roll stator 0.6404 kg
+
+FR_hip: m=0.181016 kg com=[-0.008032, 0.001986, 0.000000] I=[4.4430e-05 1.1007e-04 9.4107e-05 -4.1029e-06 0.0000e+00 0.0000e+00]
+FR_thigh: m=0.288968 kg com=[-0.000567, 0.025070, -0.020594] I=[7.5003e-04 6.7114e-04 1.6780e-04 -4.1101e-06 -1.9732e-05 -1.4508e-04]
+FR_calf: m=0.032151 kg com=[0.000719, -0.000035, -0.042175] I=[9.3899e-05 9.4462e-05 2.0859e-06 5.2462e-08 -1.4320e-06 1.3819e-06]
+  changes in FR_hip:
+    - roll_pitch_connector_v1_5 (old: CAD x1.5)          18.80 g  c=[-22.74, -2.02, 0.00] mm  
+    + roll_pitch_connector_v1_5 PA-GF inf10 top4         17.50 g  c=[-22.74, -2.02, 0.00] mm  PrusaSlicer 17.5 g (hip_connector_print README)
+  changes in FR_thigh:
+    - lw_thigh_inner_k_R (11/22, 52.2 cm3 tess)          29.20 g  c=[-5.63, 10.60, -51.77] mm  
+    - lw_thigh_outer_k_R (11/22)                         15.40 g  c=[-5.10, -9.35, -92.98] mm  
+    - gear v13b (old)                                    11.31 g  c=[0.00, 2.13, -31.88] mm  
+    - pinion v14c (old)                                  10.03 g  c=[0.00, 7.27, 0.00] mm  
+    - 6704ZZ x2 (old CAD 7.2 g)                          14.40 g  c=[0.00, 0.63, -152.26] mm  
+    - pitch_pitch_connector (old: CAD x1.5)              15.73 g  c=[0.06, 50.54, 0.04] mm  
+    + lw1k_thigh_inner_R rev2 (ASA)                      24.56 g  c=[-4.05, 10.51, -71.85] mm  print 3MF mesh 24.96 cm3; total scaled to measured 42.1 g
+    + lw1k_thigh_outer_R rev2 (ASA)                      17.54 g  c=[-4.92, -9.49, -93.20] mm  print 3MF mesh 17.82 cm3; total scaled to measured 42.1 g
+    + knee_gear_33T v13bt05g R (A7075)                   11.18 g  c=[0.00, 2.12, -31.88] mm  STEP; COM on gear axis (crank offset 5.5 mm ignored, gear turns with knee)
+    + pinion hub v15i (A7075)                             7.83 g  c=[0.00, 11.27, 0.00] mm  STEP
+    + pinion plate v15p (A7075)                           4.77 g  c=[0.00, 2.79, 0.00] mm  STEP
+    + M3x10 low head x3 (pinion)                          1.80 g  c=[0.00, 4.13, 0.00] mm  ESTIMATE 0.6 g each, PCD 11
+    + 6704ZZ x2 (measured 5.7 g each)                    11.40 g  c=[0.00, 0.63, -152.26] mm  takara 11/22
+    + pitch_pitch_connector_v1_5 PA-GF inf10 top4        13.90 g  c=[0.06, 50.54, 0.04] mm  PrusaSlicer 13.9 g
+  changes in FR_calf:
+    - calf c12.1 (old slicer 25.4 g)                     25.40 g  c=[0.04, 0.78, -62.54] mm  
+    + calf c12.1 s4 (measured 24.2 g)                    24.20 g  c=[0.04, 0.78, -62.54] mm  takara 11/22 (s4 = print setting only, same shape)
