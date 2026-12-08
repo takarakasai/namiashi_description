@@ -1,0 +1,33 @@
+trunk CAD visible body parts (no roll motors) = 0.3096 kg, roll stators = 0.5320 kg, battery/cable remainder = 0.3964 kg, trunk total = 1.2380 kg
+per leg incl. roll stator: 0.6460 kg (hip 0.1823, thigh 0.2921, calf 0.0334, foot 0.0053)
+robot total = 3.3380 kg (trunk 1.2380 + arm 0.0481 + legs)
+  trunk: m=1.23795 com=[0.004559493, 0.000783665, 0.019786329] I=[0.001953055,0.007426829,0.007609272,0.000032667,-0.000330044,-0.000015628]
+      hip_roll_joint_limiter_v1_1_link-1                               3.29 g  c=[-107.45, 0.01, 0.02]  SolidWorks v7: hip_roll_joint_limiter_v1_1_link-1
+      handle_v1_0_link-2                                              16.87 g  c=[-8.04, 0.1, 50.6]  SolidWorks v7: handle_v1_0_link-2
+      battery+cables (remainder to measured body mass)               396.39 g  c=[-7.95, 3.14, 39.81]  remainder: measured body incl. arm 0.754 kg (3290 g - 4 x 634 g belt legs) minus arm and CAD body parts; placed at battery_reference_size COM
+  FR_hip: m=0.18231625 com=[-0.00813667, 0.001957526, 0.0] I=[0.000044451,0.000110353,0.000094407,-0.000004179,0.0,0.0]
+      roll_pitch_connector_v1_5 (PA-GF, CAD 12.5 g x 1.5)             18.80 g  c=[-22.74, -2.02, 0.0]  SolidWorks v7: roll_pitch_connector_v1_5_link-9 ; scaled: CAD 23 g for both hip connectors vs printed estimate 32-37 g
+      motor cables (hip share)                                        10.52 g  c=[0.05, 2.75, 0.0]  ESTIMATE: leg total set to 646 g (lightening thread); remainder after connectors
+      MG4005-i10 stator (hip pitch)                                  133.00 g  c=[0.05, 2.75, 0.0]  SolidWorks v7: MG4005-i10_link-22/MG4005-i10_link-2
+      MG4005-i10 rotor (hip roll output)                              20.00 g  c=[-53.14, 0.0, 0.0]  SolidWorks v7: trunk^eV_2025_v1_6_link_v7-1/MG4005-i10_link-3/GIM4305_rotor_link-1
+  FR_thigh: m=0.292055574 com=[-0.000755943, 0.02525796, -0.020393179] I=[0.000769198,0.00069227,0.000169793,-0.000004764,-0.000017685,-0.000146542]
+      MG4005-i10 rotor (hip pitch output)                             20.00 g  c=[0.0, 72.77, 0.0]  SolidWorks v7: MG4005-i10_link-22/GIM4305_rotor_link-1
+      pitch_pitch_connector_v1_4 (PA-GF, CAD 10.5 g x 1.5)            15.73 g  c=[0.06, 50.54, 0.04]  SolidWorks v7: pitch_pitch_connector_v1_4_link-10
+      motor cable (thigh share)                                       10.52 g  c=[0.04, 30.38, 0.02]  ESTIMATE
+      MG4005-i10 stator (knee motor)                                 133.00 g  c=[0.04, 30.38, 0.02]  SolidWorks v7: MG4005-i10_link-24/MG4005-i10_link-2
+      MG4005-i10 rotor (knee motor)                                   20.00 g  c=[0.0, 25.27, 0.0]  SolidWorks v7: MG4005-i10_link-24/GIM4305_rotor_link-1
+      lw_thigh_inner_k_R (ASA)                                        29.20 g  c=[-5.63, 10.6, -51.77]  STEP tess, scaled to 44.6 g total
+      lw_thigh_outer_k_R (ASA)                                        15.40 g  c=[-5.1, -9.35, -92.98]  STEP tess, scaled to 44.6 g total
+      knee_gear_33T_integrated_shaft_v13b (R)                         11.31 g  c=[0.0, 2.13, -31.88]  STEP; COM placed on gear axis (crank offset 5.7 mm ignored)
+      knee_pinion_18T_motor_onepiece_v14c                             10.03 g  c=[0.0, 7.26, 0.0]  STEP
+      knee_rod_120p4 (half, gear end)                                  3.87 g  c=[2.78, -2.52, -12.07]  rod split half/half between pins
+      MF128ZZ (gear end)                                               1.60 g  c=[2.78, -2.52, -12.07]  CAD 128zz_link 1.6 g
+      6704ZZ x2                                                       14.40 g  c=[0.0, 0.63, -152.26]  CAD 6704H_20_27_4 7.2 g each, at z 2.6/24.4
+      MR125ZZ x2                                                       4.00 g  c=[0.0, 0.63, -31.88]  ESTIMATE 2.0 g each (no CAD)
+      fasteners (inserts M2.5 x5, M2.5x8 x5, M2x4 x2, washers)         3.00 g  c=[0.0, 0.13, -90.0]  ESTIMATE 3.0 g
+  FR_calf: m=0.033351246 com=[0.000694828, -0.000005989, -0.042908103] I=[0.000097019,0.00009761,0.000002184,0.000000053,-0.000001452,0.000001389]
+      knee_pitch_calf_c12_1_R (ASA)                                   25.40 g  c=[0.04, 0.78, -62.54]  25.4 g body w/o support (slicer, README); inertia = solid STEP scaled
+      knee_rod_120p4 (half, calf end)                                  3.87 g  c=[2.78, -2.52, 19.81]  
+      MF128ZZ (calf end)                                               1.60 g  c=[2.78, -2.52, 19.81]  
+      knee_rod_pin2 + washer                                           0.98 g  c=[2.78, -2.52, 19.81]  STEP
+      screws M3x6 x2, M3x5, washers                                    1.50 g  c=[2.78, -2.52, 19.81]  ESTIMATE 1.5 g
