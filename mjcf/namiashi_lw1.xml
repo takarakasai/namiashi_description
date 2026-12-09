@@ -5,7 +5,7 @@
   <default><geom contype="0" conaffinity="0" group="2"/><default class="col"><geom contype="1" conaffinity="1" group="3" friction="0.8 0.02 0.01" rgba="0.8 0.3 0.3 0.3"/></default></default>
   <asset>
     <mesh name="trunk" file="trunk.stl"/>
-    <mesh name="a010_bracket_v1_1" file="a010_bracket_v1_1.stl"/>
+    <mesh name="a010_cradle" file="a010_cradle_on_bulkhead.stl"/>
     <mesh name="hip" file="hip.stl"/>
     <mesh name="arm" file="arm.stl"/>
     <mesh name="thigh_lw1k_R" file="thigh_lw1k_R.stl"/>
@@ -26,14 +26,14 @@
       <geom type="mesh" mesh="trunk" rgba="0.82 0.82 0.82 1"/>
       <geom class="col" type="box" pos="0 0 0.0156436" size="0.0993726 0.0629524 0.0464353"/>
       <body name="depth_sensor_mount" pos="0 0 0">
-        <!-- MaixSense A010 + bracket v1.1 + USB-C cable (est.) + screws: 27.8 g -->
-        <inertial pos="0.086411103 1.1059643e-10 -0.0404551892" mass="0.0278225733" fullinertia="5.47269905e-06 1.08988428e-05 1.22880005e-05 1.13293763e-13 1.96496356e-06 -2.4389977e-14"/>
-        <geom type="mesh" mesh="a010_bracket_v1_1" contype="0" conaffinity="0" group="1" rgba="1 0.42 0.04 1"/>
-        <geom type="box" pos="0.1 0 -0.0474" euler="0 0.436332313 0" size="0.00525 0.02035 0.011625" contype="0" conaffinity="0" group="1" rgba="0.13 0.13 0.13 1"/>
-        <geom class="col" type="box" pos="0.1 0 -0.0474" euler="0 0.436332313 0" size="0.00785 0.02255 0.01385"/>
+        <!-- MaixSense A010 + cradle on front bulkhead v1_3_a010 + USB-C cable (est.): 21.2 g -->
+        <inertial pos="0.0959377301 -3.75126738e-19 -0.040607406" mass="0.0212348214" fullinertia="3.99968619e-06 2.45015695e-06 4.05050075e-06 1.798729e-22 2.30760439e-07 5.00485067e-22"/>
+        <geom type="mesh" mesh="a010_cradle" contype="0" conaffinity="0" group="1" rgba="1 0.42 0.04 1"/>
+        <geom type="box" pos="0.1 0 -0.0444" euler="0 0.436332313 0" size="0.00525 0.02035 0.011625" contype="0" conaffinity="0" group="1" rgba="0.13 0.13 0.13 1"/>
+        <geom class="col" type="box" pos="0.1 0 -0.0444" euler="0 0.436332313 0" size="0.00785 0.02255 0.01385"/>
         <!-- MuJoCo camera looks along -z with +y up. fovy 60; render 121x100 to get the 70 deg horizontal FOV -->
-        <camera name="depth_cam" pos="0.104758 0 -0.049619" xyaxes="0 -1 0 0.422618262 0 0.906307787" fovy="60"/>
-        <site name="depth_cam" pos="0.104758 0 -0.049619" euler="0 0.436332313 0" size="0.003"/>
+        <camera name="depth_cam" pos="0.104758 0 -0.046619" xyaxes="0 -1 0 0.422618262 0 0.906307787" fovy="60"/>
+        <site name="depth_cam" pos="0.104758 0 -0.046619" euler="0 0.436332313 0" size="0.003"/>
       </body>
       <body name="arm" pos="0.097 0 0.066">
         <inertial pos="0.08315 -0.02336 0.00765" mass="0.04805" fullinertia="0.00002 0.00034 0.00034 -0.00001 0.00001 0"/>
