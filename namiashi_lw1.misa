@@ -27,6 +27,10 @@ color = [0.8235294, 0.8235294, 0.8235294, 1.0]
 name = "orange"
 color = [1.0, 0.4235294, 0.0392157, 1.0]
 
+[[material]]
+name = "black"
+color = [0.13, 0.13, 0.13, 1.0]
+
 [[link]]
 name = "trunk"
 inertial = { mass = 0.0 }
@@ -42,6 +46,26 @@ geom = { mesh = { file = "meshes/trunk.stl" } }
 [[link.collision]]
 origin = { xyz = [0.0, 0.0, 0.0156436], rpy = [0.0, 0.0, 0.0] }
 geom = { box = { size = [0.1987451, 0.1259047, 0.0928706] } }
+
+[[link]]
+name = "depth_sensor_mount"
+description = "MaixSense A010 (10 g) + bracket v1.1 ASA + USB-C cable (est. 7 g) + 2 screws, trunk frame (2026-12-09)"
+inertial = { mass = 0.0278225733, ixx = 5.47269905e-06, iyy = 1.08988428e-05, izz = 1.22880005e-05, ixy = 1.13293763e-13, ixz = 1.96496356e-06, iyz = -2.4389977e-14, origin = { xyz = [0.086411103, 1.1059643e-10, -0.0404551892] } }
+[[link.visual]]
+material = "orange"
+geom = { mesh = { file = "meshes/a010_bracket_v1_1.stl" } }
+[[link.visual]]
+material = "black"
+origin = { xyz = [0.1, 0.0, -0.0474], rpy = [0.0, 0.436332313, 0.0] }
+geom = { box = { size = [0.0105, 0.0407, 0.02325] } }
+[[link.collision]]
+origin = { xyz = [0.1, 0.0, -0.0474], rpy = [0.0, 0.436332313, 0.0] }
+geom = { box = { size = [0.0157, 0.0451, 0.0277] } }
+
+[[link]]
+name = "depth_camera"
+description = "A010 optical centre; x = optical axis 25 deg below horizontal. FOV 70 x 60 deg, 0.15-1.5 m, 100x100"
+inertial = { mass = 0.0 }
 
 [[link]]
 name = "arm"
@@ -241,6 +265,21 @@ type = "fixed"
 parent = "trunk"
 child = "trunk_inertia"
 axis = [1.0, 0.0, 0.0]
+
+[[joint]]
+name = "depth_sensor_mount_fixed"
+type = "fixed"
+parent = "trunk"
+child = "depth_sensor_mount"
+axis = [1.0, 0.0, 0.0]
+
+[[joint]]
+name = "depth_camera_fixed"
+type = "fixed"
+parent = "depth_sensor_mount"
+child = "depth_camera"
+axis = [1.0, 0.0, 0.0]
+origin = { xyz = [0.104758, 0.0, -0.049619], rpy = [0.0, 0.436332313, 0.0] }
 
 [[joint]]
 name = "arm_pitch_joint"
