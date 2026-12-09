@@ -1,9 +1,18 @@
-# namiashi_lw1 ロボットモデル(LW1 脚版) 2026-11-22 作成 / 2026-12-08 現行機に更新 / 2026-12-09 深度センサ追加・腿 rev4
+# namiashi_lw1 ロボットモデル(LW1 脚版) 2026-11-22 作成 / 2026-12-08 現行機に更新 / 2026-12-09 深度センサ追加・腿 rev4・センサ受けを隔壁一体に
 
 > **このリポジトリ(namiashi_description)での置き場所**: `namiashi_lw1.misa`(ルート)、`urdf/namiashi_lw1.urdf`(`package://namiashi_description/meshes/...`)、`mjcf/namiashi_lw1.xml`(`meshdir="../meshes"`)、`meshes/`(trunk / hip / arm は旧モデルと共通)、`launch/load_namiashi_lw1.launch`。生成スクリプトは `tools/namiashi_lw1/`、この README と質量内訳は `doc/namiashi_lw1/`。以下の本文のファイル名はモデル単体フォルダのときの書き方です。
 >
 > ![articara で描画(立ち姿勢)](articara_stand.png)
 
+
+## 2026-12-09 更新 3(センサの受けを前の隔壁と一体に)
+別体ブラケット v1.1 をやめ、前の隔壁 base_body_front_v1_3_a010 の底に揺りかごを一体で付けた形に合わせました(形状は project-files / PC の `a010_mount_20261208/v2_bulkhead/`)。
+
+- `depth_sensor_mount` = 足した揺りかご・補強板 4.7 g − 配線穴 0.46 g + A010 10.0 g + USB-C ケーブル 7.0 g(推定)= **21.2 g**(v1.1 では 27.8 g)。隔壁そのものは今までどおり trunk に入っています。
+- センサは 3 mm 上へ: 箱の中心 (100, 0, −44.4) mm、`depth_camera` は (104.76, 0, −46.62) mm、向きは同じ 25° 下向き。
+- 表示メッシュは `meshes/a010_cradle_on_bulkhead.stl`(足した部分だけ)。`a010_bracket_v1_1.stl` は使わなくなりました。
+- 機体合計 **3.3619 kg**。立ち姿勢で胴体高さ 0.221 m、傾き 0.2°、膝トルク 後 0.97 / 前 0.87 N·m。距離画像は床 0.185〜1.34 m、有効画素 79 %([depth_stand.png](depth_stand.png))。
+- 生成: 12/08 版 → `tools/namiashi_lw1/update_thigh_rev4.py` → `tools/namiashi_lw1/add_depth_sensor_v2.py`。以下「更新(深度センサ…)」の節の数字は v1.1 のときのものです。
 
 ## 2026-12-09 更新 2(腿を k1 rev4 に)
 腿を k1 rev2 から **k1 rev4**(外側の腿で股側を囲った版: 外側の腿を股の輪の上まで延長し天板 0.8 mm、外周壁を z 27.2 まで、股側に M2.5 ポスト 2 本追加)に差し替えました。関節・座標・ほかのリンクは変えていません。

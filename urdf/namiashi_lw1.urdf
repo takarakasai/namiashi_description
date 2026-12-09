@@ -99,11 +99,11 @@
     <collision><origin xyz="0.265 -0.0014 0.016" rpy="1.57075 0 0"/><geometry><cylinder radius="0.024" length="0.016"/></geometry></collision>
   </link>
   <link name="depth_sensor_mount">
-    <!-- MaixSense A010 (10 g) + bracket v1.1 (ASA) + USB-C cable (est.) + 2 screws, trunk frame -->
-    <inertial><origin xyz="0.086411103 1.1059643e-10 -0.0404551892" rpy="0 0 0"/><mass value="0.0278225733"/><inertia ixx="5.47269905e-06" ixy="1.13293763e-13" ixz="1.96496356e-06" iyy="1.08988428e-05" iyz="-2.4389977e-14" izz="1.22880005e-05"/></inertial>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://namiashi_description/meshes/a010_bracket_v1_1.stl"/></geometry><material name="orange"><color rgba="1.0 0.4235 0.0392 1"/></material></visual>
-    <visual><origin xyz="0.1 0 -0.0474" rpy="0 0.436332313 0"/><geometry><box size="0.0105 0.0407 0.02325"/></geometry><material name="black"><color rgba="0.13 0.13 0.13 1"/></material></visual>
-    <collision><origin xyz="0.1 0 -0.0474" rpy="0 0.436332313 0"/><geometry><box size="0.0157 0.0451 0.0277"/></geometry></collision>
+    <!-- MaixSense A010 (10 g) + cradle integrated in front bulkhead v1_3_a010 (ASA) + USB-C cable (est.), trunk frame -->
+    <inertial><origin xyz="0.0959377301 -3.75126738e-19 -0.040607406" rpy="0 0 0"/><mass value="0.0212348214"/><inertia ixx="3.99968619e-06" ixy="1.798729e-22" ixz="2.30760439e-07" iyy="2.45015695e-06" iyz="5.00485067e-22" izz="4.05050075e-06"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://namiashi_description/meshes/a010_cradle_on_bulkhead.stl"/></geometry><material name="orange"><color rgba="1.0 0.4235 0.0392 1"/></material></visual>
+    <visual><origin xyz="0.1 0 -0.0444" rpy="0 0.436332313 0"/><geometry><box size="0.0105 0.0407 0.02325"/></geometry><material name="black"><color rgba="0.13 0.13 0.13 1"/></material></visual>
+    <collision><origin xyz="0.1 0 -0.0444" rpy="0 0.436332313 0"/><geometry><box size="0.0157 0.0451 0.0277"/></geometry></collision>
   </link>
   <link name="depth_camera"/>
   <link name="depth_camera_optical"/>
@@ -251,7 +251,7 @@
   </joint>
   <!-- A010 optical centre; x = optical axis (25 deg below horizontal), y left, z up. FOV 70 x 60 deg, 0.15-1.5 m, 100x100 -->
   <joint name="depth_camera_fixed" type="fixed">
-    <origin xyz="0.104758 0 -0.049619" rpy="0 0.436332313 0"/>
+    <origin xyz="0.104758 0 -0.046619" rpy="0 0.436332313 0"/>
     <parent link="depth_sensor_mount"/>
     <child link="depth_camera"/>
   </joint>
