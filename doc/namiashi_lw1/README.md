@@ -1,8 +1,32 @@
-# namiashi_lw1 ロボットモデル(LW1 脚版) 2026-11-22 作成 / 2026-12-08 現行機に更新
+# namiashi_lw1 ロボットモデル(LW1 脚版) 2026-11-22 作成 / 2026-12-08 現行機に更新 / 2026-12-09 深度センサ追加
 
 > **このリポジトリ(namiashi_description)での置き場所**: `namiashi_lw1.misa`(ルート)、`urdf/namiashi_lw1.urdf`(`package://namiashi_description/meshes/...`)、`mjcf/namiashi_lw1.xml`(`meshdir="../meshes"`)、`meshes/`(trunk / hip / arm は旧モデルと共通)、`launch/load_namiashi_lw1.launch`。生成スクリプトは `tools/namiashi_lw1/`、この README と質量内訳は `doc/namiashi_lw1/`。以下の本文のファイル名はモデル単体フォルダのときの書き方です。
 >
 > ![articara で描画(立ち姿勢)](articara_stand.png)
+
+
+## 2026-12-09 更新(深度センサ MaixSense A010 を追加)
+あご位置(胴体前端の下)に下向き 25° で付けた A010 と、取付ブラケット v1.1(ケーブル溝付き)を胴体に固定したリンクとして追加しました。関節・アクチュエータ・脚リンクは 12/08 版のまま。
+
+| 追加したもの | 質量 | 位置(胴体座標 mm) | 出どころ |
+|---|---|---|---|
+| A010 本体 | 10.0 g | 中心 (100, 0, −47.4)、40.70×23.25×10.50 mm の箱を Y まわり 25° | 公称約 10 g |
+| ブラケット v1.1 | 10.2 g | 重心 (85.8, 0, −37.3) | STEP 形状 × ASA 1.07 g/cm³ |
+| USB-C ケーブル(L 字) | 7.0 g | (70, 0, −36) | 推定 |
+| M2.5×8 タッピング ×2 | 0.6 g | (62.5, 0, −31) | 推定 |
+| 合計 `depth_sensor_mount` | **27.8 g** | 重心 (86.4, 0, −40.5) | |
+
+機体合計 **3.3435 kg**(12/08 版 3.3157 kg から +27.8 g)。立ち姿勢の膝トルクは後脚 0.97 N·m、前脚 0.86 N·m(MuJoCo、PD 保持、胴体高さ 0.221 m、傾き 0.2°)。
+
+リンク・座標:
+- `depth_sensor_mount`(胴体に固定): 上の質量・慣性、表示はブラケットのメッシュ `meshes/a010_bracket_v1_1.stl` とセンサの箱、当たり判定はセンサの箱(少し大きめ 15.7×45.1×27.7 mm、転倒時に床に当たる)。
+- `depth_camera`(質量なし): 光学中心 (104.76, 0, −49.62) mm。x がセンサの光軸(水平から 25° 下向き)、y が左、z が上。
+- URDF だけ `depth_camera_optical` も追加(ROS の光学座標: z が前、x が右、y が下)。
+- MJCF: `depth_sensor_mount` の body の中に `<camera name="depth_cam" fovy="60">` と `site name="depth_cam"`。MuJoCo のカメラは −z を見るので `xyaxes` で向けています。描画で使うときは 121×100 で描くと横 70° になります。
+- `tools/namiashi_lw1/depth_raycast_example.py`(リポジトリのルートで実行): OpenGL なしで A010 の距離画像(100×100、70×60°、0.15〜1.5 m)を `mj_ray` で作る例。立ち姿勢で床は([depth_stand.png](depth_stand.png))画面の下約 8 割に写り、距離 0.18〜1.32 m、脚・腕は写りません(ブラケット設計時の計算と一致)。センサ自身の箱は光線から外しています。
+- 生成: `tools/namiashi_lw1/add_depth_sensor.py`(12/08 版の 3 ファイルに追記する。ブラケット STL は project-files `a010_mount_20261208/step/` の v1.1 を胴体座標のまま使用)。
+
+注意: 重量規定 3300 g を 43 g 超えています。もともと「50 g 軽量化できた前提」で載せる計画なので、軽量化分が決まったら胴体の残り(バッテリ・配線)か該当リンクの質量を下げてください。センサの角度を変えたら `add_depth_sensor.py` の 25° とブラケットを作り直す必要があります。
 
 
 ## 2026-12-08 更新(いま刷って組んでいる構成に合わせた)

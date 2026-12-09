@@ -1,3 +1,7 @@
+2026-12-09: + depth_sensor_mount (fixed to trunk) 27.82 g: A010 10.00 g c=(100,0,-47.4) mm, bracket v1.1 ASA 10.22 g c=(85.8,0,-37.3),
+  USB-C cable est. 7.00 g c=(70,0,-36), 2 screws est. 0.60 g c=(62.5,0,-31). combined com=(86.4,0,-40.5) mm. robot total = 3.3435 kg.
+  (lines below are the 2026-12-08 budget, still valid for the other links)
+
 namiashi_lw1 mass budget, legs updated 2026-12-08 (build: thigh k1 rev2 ASA, calf c12.1 s4, hip conn inf10_top4, gear v13bt05g, pinion v15i+v15p)
 Trunk / arm / foot / motors / cables unchanged from 2026-11-22 (see mass_budget_20261122.txt).
 robot total = 3.3157 kg (11/22 model 3.3380 kg, -22.3 g); per leg incl. roll stator 0.6404 kg
