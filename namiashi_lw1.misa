@@ -1,5 +1,5 @@
 schema = "misarta/1"
-# namiashi with LW1 legs, build of 2026-12-08: thigh k1 rev2 (ASA) + calf c12.1 s4, knee 18T/33T gear (v13bt05g, pinion v15i+v15p) + parallel link,
+# namiashi with LW1 legs, build of 2026-12-08: thigh k1 rev4 (ASA) + calf c12.1 s4, knee 18T/33T gear (v13bt05g, pinion v15i+v15p) + parallel link,
 # hip connectors PA-GF infill 10 % top 4. Generated 2026-11-22, legs updated 2026-12-08 (update_model.py).
 # Mass/inertia: SolidWorks v7 assembly (trunk, motors), LW1/c12.1/CNC STEP geometry scaled to slicer masses. See README.md / mass_budget.txt.
 
@@ -100,7 +100,7 @@ geom = { cylinder = { radius = 0.034, length = 0.04 } }
 
 [[link]]
 name = "RL_thigh"
-inertial = { mass = 0.288968283, ixx = 0.000750028, iyy = 0.000671143, izz = 0.000167803, ixy = 0.00000411, ixz = -0.000019732, iyz = 0.000145083, origin = { xyz = [-0.000567365, -0.025069673, -0.020594086] } }
+inertial = { mass = 0.295217125, ixx = 0.000755884, iyy = 0.000673876, izz = 0.000175657, ixy = 0.000003948, ixz = -0.000019886, iyz = 0.0001378, origin = { xyz = [-0.000548725, -0.024453058, -0.019718644] } }
 [[link.visual]]
 material = "white_blue"
 geom = { mesh = { file = "meshes/thigh_lw1k_L.stl" } }
@@ -143,7 +143,7 @@ geom = { cylinder = { radius = 0.034, length = 0.04 } }
 
 [[link]]
 name = "FL_thigh"
-inertial = { mass = 0.288968283, ixx = 0.000750028, iyy = 0.000671143, izz = 0.000167803, ixy = 0.00000411, ixz = -0.000019732, iyz = 0.000145083, origin = { xyz = [-0.000567365, -0.025069673, -0.020594086] } }
+inertial = { mass = 0.295217125, ixx = 0.000755884, iyy = 0.000673876, izz = 0.000175657, ixy = 0.000003948, ixz = -0.000019886, iyz = 0.0001378, origin = { xyz = [-0.000548725, -0.024453058, -0.019718644] } }
 [[link.visual]]
 material = "white_blue"
 geom = { mesh = { file = "meshes/thigh_lw1k_L.stl" } }
@@ -186,7 +186,7 @@ geom = { cylinder = { radius = 0.034, length = 0.04 } }
 
 [[link]]
 name = "RR_thigh"
-inertial = { mass = 0.288968283, ixx = 0.000750028, iyy = 0.000671143, izz = 0.000167803, ixy = -0.00000411, ixz = -0.000019732, iyz = -0.000145083, origin = { xyz = [-0.000567365, 0.025069673, -0.020594086] } }
+inertial = { mass = 0.295217125, ixx = 0.000755884, iyy = 0.000673876, izz = 0.000175657, ixy = -0.000003948, ixz = -0.000019886, iyz = -0.0001378, origin = { xyz = [-0.000548725, 0.024453058, -0.019718644] } }
 [[link.visual]]
 material = "white_blue"
 geom = { mesh = { file = "meshes/thigh_lw1k_R.stl" } }
@@ -229,7 +229,7 @@ geom = { cylinder = { radius = 0.034, length = 0.04 } }
 
 [[link]]
 name = "FR_thigh"
-inertial = { mass = 0.288968283, ixx = 0.000750028, iyy = 0.000671143, izz = 0.000167803, ixy = -0.00000411, ixz = -0.000019732, iyz = -0.000145083, origin = { xyz = [-0.000567365, 0.025069673, -0.020594086] } }
+inertial = { mass = 0.295217125, ixx = 0.000755884, iyy = 0.000673876, izz = 0.000175657, ixy = -0.000003948, ixz = -0.000019886, iyz = -0.0001378, origin = { xyz = [-0.000548725, 0.024453058, -0.019718644] } }
 [[link.visual]]
 material = "white_blue"
 geom = { mesh = { file = "meshes/thigh_lw1k_R.stl" } }

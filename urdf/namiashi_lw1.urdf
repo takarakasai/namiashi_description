@@ -12,7 +12,7 @@
     <collision><origin xyz="0 0 0" rpy="1.57075 0 0"/><geometry><cylinder radius="0.034" length="0.04"/></geometry></collision>
   </link>
   <link name="RL_thigh">
-    <inertial><origin xyz="-0.000567365 -0.025069673 -0.020594086" rpy="0 0 0"/><mass value="0.288968283"/><inertia ixx="0.000750028" ixy="0.00000411" ixz="-0.000019732" iyy="0.000671143" iyz="0.000145083" izz="0.000167803"/></inertial>
+    <inertial><origin xyz="-0.000548725 -0.024453058 -0.019718644" rpy="0 0 0"/><mass value="0.295217125"/><inertia ixx="0.000755884" ixy="0.000003948" ixz="-0.000019886" iyy="0.000673876" iyz="0.0001378" izz="0.000175657"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://namiashi_description/meshes/thigh_lw1k_L.stl"/></geometry><material name="white_blue"><color rgba="0.4627 0.8 0.9922 1"/></material></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://namiashi_description/meshes/knee_motor_L.stl"/></geometry><material name="gold"><color rgba="0.8118 0.6784 0.302 1"/></material></visual>
     <collision><origin xyz="0 0 -0.076" rpy="0 0 0"/><geometry><box size="0.06 0.035 0.2"/></geometry></collision>
@@ -33,7 +33,7 @@
     <collision><origin xyz="0 0 0" rpy="1.57075 0 0"/><geometry><cylinder radius="0.034" length="0.04"/></geometry></collision>
   </link>
   <link name="FL_thigh">
-    <inertial><origin xyz="-0.000567365 -0.025069673 -0.020594086" rpy="0 0 0"/><mass value="0.288968283"/><inertia ixx="0.000750028" ixy="0.00000411" ixz="-0.000019732" iyy="0.000671143" iyz="0.000145083" izz="0.000167803"/></inertial>
+    <inertial><origin xyz="-0.000548725 -0.024453058 -0.019718644" rpy="0 0 0"/><mass value="0.295217125"/><inertia ixx="0.000755884" ixy="0.000003948" ixz="-0.000019886" iyy="0.000673876" iyz="0.0001378" izz="0.000175657"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://namiashi_description/meshes/thigh_lw1k_L.stl"/></geometry><material name="white_blue"><color rgba="0.4627 0.8 0.9922 1"/></material></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://namiashi_description/meshes/knee_motor_L.stl"/></geometry><material name="gold"><color rgba="0.8118 0.6784 0.302 1"/></material></visual>
     <collision><origin xyz="0 0 -0.076" rpy="0 0 0"/><geometry><box size="0.06 0.035 0.2"/></geometry></collision>
@@ -54,7 +54,7 @@
     <collision><origin xyz="0 0 0" rpy="1.57075 0 0"/><geometry><cylinder radius="0.034" length="0.04"/></geometry></collision>
   </link>
   <link name="RR_thigh">
-    <inertial><origin xyz="-0.000567365 0.025069673 -0.020594086" rpy="0 0 0"/><mass value="0.288968283"/><inertia ixx="0.000750028" ixy="-0.00000411" ixz="-0.000019732" iyy="0.000671143" iyz="-0.000145083" izz="0.000167803"/></inertial>
+    <inertial><origin xyz="-0.000548725 0.024453058 -0.019718644" rpy="0 0 0"/><mass value="0.295217125"/><inertia ixx="0.000755884" ixy="-0.000003948" ixz="-0.000019886" iyy="0.000673876" iyz="-0.0001378" izz="0.000175657"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://namiashi_description/meshes/thigh_lw1k_R.stl"/></geometry><material name="white_blue"><color rgba="0.4627 0.8 0.9922 1"/></material></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://namiashi_description/meshes/knee_motor_R.stl"/></geometry><material name="gold"><color rgba="0.8118 0.6784 0.302 1"/></material></visual>
     <collision><origin xyz="0 0 -0.076" rpy="0 0 0"/><geometry><box size="0.06 0.035 0.2"/></geometry></collision>
@@ -75,7 +75,7 @@
     <collision><origin xyz="0 0 0" rpy="1.57075 0 0"/><geometry><cylinder radius="0.034" length="0.04"/></geometry></collision>
   </link>
   <link name="FR_thigh">
-    <inertial><origin xyz="-0.000567365 0.025069673 -0.020594086" rpy="0 0 0"/><mass value="0.288968283"/><inertia ixx="0.000750028" ixy="-0.00000411" ixz="-0.000019732" iyy="0.000671143" iyz="-0.000145083" izz="0.000167803"/></inertial>
+    <inertial><origin xyz="-0.000548725 0.024453058 -0.019718644" rpy="0 0 0"/><mass value="0.295217125"/><inertia ixx="0.000755884" ixy="-0.000003948" ixz="-0.000019886" iyy="0.000673876" iyz="-0.0001378" izz="0.000175657"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://namiashi_description/meshes/thigh_lw1k_R.stl"/></geometry><material name="white_blue"><color rgba="0.4627 0.8 0.9922 1"/></material></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://namiashi_description/meshes/knee_motor_R.stl"/></geometry><material name="gold"><color rgba="0.8118 0.6784 0.302 1"/></material></visual>
     <collision><origin xyz="0 0 -0.076" rpy="0 0 0"/><geometry><box size="0.06 0.035 0.2"/></geometry></collision>
