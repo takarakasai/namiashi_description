@@ -1,9 +1,19 @@
-# namiashi_lw1 ロボットモデル(LW1 脚版) 2026-11-22 作成 / 2026-12-08 現行機に更新 / 2026-12-09 深度センサ追加
+# namiashi_lw1 ロボットモデル(LW1 脚版) 2026-11-22 作成 / 2026-12-08 現行機に更新 / 2026-12-09 深度センサ追加・腿 rev4
 
 > **このリポジトリ(namiashi_description)での置き場所**: `namiashi_lw1.misa`(ルート)、`urdf/namiashi_lw1.urdf`(`package://namiashi_description/meshes/...`)、`mjcf/namiashi_lw1.xml`(`meshdir="../meshes"`)、`meshes/`(trunk / hip / arm は旧モデルと共通)、`launch/load_namiashi_lw1.launch`。生成スクリプトは `tools/namiashi_lw1/`、この README と質量内訳は `doc/namiashi_lw1/`。以下の本文のファイル名はモデル単体フォルダのときの書き方です。
 >
 > ![articara で描画(立ち姿勢)](articara_stand.png)
 
+
+## 2026-12-09 更新 2(腿を k1 rev4 に)
+腿を k1 rev2 から **k1 rev4**(外側の腿で股側を囲った版: 外側の腿を股の輪の上まで延長し天板 0.8 mm、外周壁を z 27.2 まで、股側に M2.5 ポスト 2 本追加)に差し替えました。関節・座標・ほかのリンクは変えていません。
+
+- 腿のプラスチック: 印刷 3MF のメッシュ体積 42.78 → 47.80 cm³。rev2 の実測 42.1 g と同じ密度で **47.0 g**(+4.9 g)。追加のインサート 2 個と M2.5×8 2 本を推定 1.3 g。
+- 腿リンク(片側): 288.97 → **295.22 g**(+6.25 g)、重心は股側へ約 0.9 mm。機体合計 **3.3685 kg**(+25.0 g)。
+- 表示メッシュ `meshes/thigh_lw1k_R/L.stl` を rev4 の形に(L は R の鏡像。軸間 −0.1 / −0.2 版との違いは歯車穴の 0.1〜0.2 mm だけなので R の軸間 0 版で代表)。
+- 確認: MuJoCo で立ち姿勢(股ピッチ 0.8、膝 −1.6)の PD 保持、胴体高さ 0.221 m、傾き 0.2°、膝トルク 後 0.97 / 前 0.87 N·m、股ピッチ 0.10〜0.11 N·m。.misa・URDF・MJCF の質量合計はどれも 3.3685 kg。
+- 生成: `tools/namiashi_lw1/update_thigh_rev4.py`(rev2 と rev4 の 3MF から差分を取る)。内訳は `doc/namiashi_lw1/thigh_rev4_delta.txt`。
+- rev4 の実物を量ったら、その値に合わせ直します(今は rev2 実測からの比例)。
 
 ## 2026-12-09 更新(深度センサ MaixSense A010 を追加)
 あご位置(胴体前端の下)に下向き 25° で付けた A010 と、取付ブラケット v1.1(ケーブル溝付き)を胴体に固定したリンクとして追加しました。関節・アクチュエータ・脚リンクは 12/08 版のまま。

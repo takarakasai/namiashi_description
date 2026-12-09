@@ -1,0 +1,7 @@
+2026-12-09 thigh k1 rev2 -> rev4: FR_thigh 0.288968 -> 0.295217 kg (+6.25 g per thigh, +25.0 g robot), com [-0.57, 25.07, -20.59] -> [-0.55, 24.45, -19.72] mm
+  thigh plastic scaled with mesh volume: rev2 42.78 cm3 = 42.1 g (measured) -> rev4 47.80 cm3 = 47.0 g
+    - lw1k_thigh_inner_R rev2 (ASA)                       24.56 g  c=[-4.05, 10.51, -71.85] mm  print 3MF mesh 24.96 cm3
+    - lw1k_thigh_outer_R rev2 (ASA)                       17.54 g  c=[-4.92, -9.49, -93.20] mm  print 3MF mesh 17.82 cm3
+    + lw1k_thigh_inner_R rev4 (ASA)                       25.99 g  c=[-3.81, 10.17, -66.79] mm  print 3MF mesh 26.41 cm3
+    + lw1k_thigh_outer_R rev4 (ASA)                       21.05 g  c=[-4.03, -9.40, -73.98] mm  print 3MF mesh 21.39 cm3
+    + M2.5 insert x2 + M2.5x8 x2 (hip-side posts, rev4)    1.30 g  c=[0.00, -0.07, 18.60] mm  ESTIMATE; posts at (-18.6, +-18.6)

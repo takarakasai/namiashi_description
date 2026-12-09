@@ -47,7 +47,7 @@
         <geom type="mesh" mesh="hip" euler="0.0 0.0 0.0" rgba="0.81 0.68 0.3 1"/>
         <geom class="col" type="cylinder" euler="1.57075 0 0" size="0.034 0.02"/>
         <body name="FL_thigh" pos="0.0 0.07513 0.0">
-          <inertial pos="-0.000567365 -0.025069673 -0.020594086" mass="0.288968283" fullinertia="0.000750028 0.000671143 0.000167803 0.00000411 -0.000019732 0.000145083"/>
+          <inertial pos="-0.000548725 -0.024453058 -0.019718644" mass="0.295217125" fullinertia="0.000755884 0.000673876 0.000175657 0.000003948 -0.000019886 0.0001378"/>
           <joint name="FL_thigh_joint" axis="0.0 1.0 0.0" range="-2.62 2.62" armature="0.0014" damping="0.1" actuatorfrcrange="-1.5 1.5"/>
           <geom type="mesh" mesh="thigh_lw1k_L" rgba="0.46 0.8 0.99 1"/>
           <geom type="mesh" mesh="knee_motor_L" rgba="0.81 0.68 0.3 1"/>
@@ -71,7 +71,7 @@
         <geom type="mesh" mesh="hip" euler="3.141590118 0.0 0.0" rgba="0.81 0.68 0.3 1"/>
         <geom class="col" type="cylinder" euler="1.57075 0 0" size="0.034 0.02"/>
         <body name="FR_thigh" pos="0.0 -0.07513 0.0">
-          <inertial pos="-0.000567365 0.025069673 -0.020594086" mass="0.288968283" fullinertia="0.000750028 0.000671143 0.000167803 -0.00000411 -0.000019732 -0.000145083"/>
+          <inertial pos="-0.000548725 0.024453058 -0.019718644" mass="0.295217125" fullinertia="0.000755884 0.000673876 0.000175657 -0.000003948 -0.000019886 -0.0001378"/>
           <joint name="FR_thigh_joint" axis="0.0 1.0 0.0" range="-2.62 2.62" armature="0.0014" damping="0.1" actuatorfrcrange="-1.5 1.5"/>
           <geom type="mesh" mesh="thigh_lw1k_R" rgba="0.46 0.8 0.99 1"/>
           <geom type="mesh" mesh="knee_motor_R" rgba="0.81 0.68 0.3 1"/>
@@ -95,7 +95,7 @@
         <geom type="mesh" mesh="hip" euler="3.141590118 0.0 -3.131595135" rgba="0.81 0.68 0.3 1"/>
         <geom class="col" type="cylinder" euler="1.57075 0 0" size="0.034 0.02"/>
         <body name="RL_thigh" pos="0.0 0.07513 0.0">
-          <inertial pos="-0.000567365 -0.025069673 -0.020594086" mass="0.288968283" fullinertia="0.000750028 0.000671143 0.000167803 0.00000411 -0.000019732 0.000145083"/>
+          <inertial pos="-0.000548725 -0.024453058 -0.019718644" mass="0.295217125" fullinertia="0.000755884 0.000673876 0.000175657 0.000003948 -0.000019886 0.0001378"/>
           <joint name="RL_thigh_joint" axis="0.0 1.0 0.0" range="-2.62 2.62" armature="0.0014" damping="0.1" actuatorfrcrange="-1.5 1.5"/>
           <geom type="mesh" mesh="thigh_lw1k_L" rgba="0.46 0.8 0.99 1"/>
           <geom type="mesh" mesh="knee_motor_L" rgba="0.81 0.68 0.3 1"/>
@@ -119,7 +119,7 @@
         <geom type="mesh" mesh="hip" euler="0.0 0.0 3.141590118" rgba="0.81 0.68 0.3 1"/>
         <geom class="col" type="cylinder" euler="1.57075 0 0" size="0.034 0.02"/>
         <body name="RR_thigh" pos="0.0 -0.07513 0.0">
-          <inertial pos="-0.000567365 0.025069673 -0.020594086" mass="0.288968283" fullinertia="0.000750028 0.000671143 0.000167803 -0.00000411 -0.000019732 -0.000145083"/>
+          <inertial pos="-0.000548725 0.024453058 -0.019718644" mass="0.295217125" fullinertia="0.000755884 0.000673876 0.000175657 -0.000003948 -0.000019886 -0.0001378"/>
           <joint name="RR_thigh_joint" axis="0.0 1.0 0.0" range="-2.62 2.62" armature="0.0014" damping="0.1" actuatorfrcrange="-1.5 1.5"/>
           <geom type="mesh" mesh="thigh_lw1k_R" rgba="0.46 0.8 0.99 1"/>
           <geom type="mesh" mesh="knee_motor_R" rgba="0.81 0.68 0.3 1"/>
